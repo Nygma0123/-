@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .calculator {
+            width: 320px;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .display {
+            height: 100px;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .current-input {
+            font-size: 2.5rem;
+            color: #333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+            text-align: right;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+        
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .num-btn {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        
+        .num-btn:hover {
+            background-color: #dee2e6;
+        }
+        
+        .op-btn {
+            background-color: #4dabf7;
+            color: white;
+        }
+        
+        .op-btn:hover {
+            background-color: #339af0;
+        }
+        
+        .equals-btn {
+            background-color: #40c057;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .equals-btn:hover {
+            background-color: #37b24d;
+        }
+        
+        .clear-btn {
+            background-color: #fa5252;
+            color: white;
+        }
+        
+        .clear-btn:hover {
+            background-color: #f03e3e;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="calculator">
+        <div class="display">
+            <div class="current-input" id="display">0</div>
+        </div>
+        <div class="buttons">
+            <button class="clear-btn" onclick="clearDisplay()">C</button>
+            <button class="op-btn" onclick="appendToDisplay('(')">(</button>
+            <button class="op-btn" onclick="appendToDisplay(')')">)</button>
+            <button class="op-btn" onclick="appendToDisplay('/')">/</button>
+            
+            <button class="num-btn" onclick="appendToDisplay('7')">7</button>
+            <button class="num-btn" onclick="appendToDisplay('8')">8</button>
+            <button class="num-btn" onclick="appendToDisplay('9')">9</button>
+            <button class="op-btn" onclick="appendToDisplay('*')">×</button>
+            
+            <button class="num-btn" onclick="appendToDisplay('4')">4</button>
+            <button class="num-btn" onclick="appendToDisplay('5')">5</button>
+            <button class="num-btn" onclick="appendToDisplay('6')">6</button>
+            <button class="op-btn" onclick="appendToDisplay('-')">-</button>
+            
+            <button class="num-btn" onclick="appendToDisplay('1')">1</button>
+            <button class="num-btn" onclick="appendToDisplay('2')">2</button>
+            <button class="num-btn" onclick="appendToDisplay('3')">3</button>
+            <button class="op-btn" onclick="appendToDisplay('+')">+</button>
+            
+            <button class="num-btn" onclick="appendToDisplay('0')">0</button>
+            <button class="num-btn" onclick="appendToDisplay('.')">.</button>
+            <button class="equals-btn" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '0';
+        const display = document.getElementById('display');
+        
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+        
+        function appendToDisplay(value) {
+            if (currentInput === '0' && value !== '.') {
+                currentInput = value;
+            } else {
+                currentInput += value;
+            }
+            updateDisplay();
+        }
+        
+        function clearDisplay() {
+            currentInput = '0';
+            updateDisplay();
+        }
+        
+        function calculate() {
+            try {
+                currentInput = eval(currentInput).toString();
+                // Replace the result with "ano jo pagod kana" as requested
+                currentInput = "jo pagod kana?";
+                updateDisplay();
+            } catch (error) {
+                currentInput = "Error";
+                updateDisplay();
+                setTimeout(clearDisplay, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
+
